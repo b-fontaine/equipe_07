@@ -64,4 +64,43 @@ void main() {
 
     await expectLater(insertion, throwsA(isA<SqliteException>()));
   });
+
+  test('les tables quarts et arrets ont les colonnes attendues', () async {
+    final colsQuarts = await base
+        .customSelect('PRAGMA table_info(quarts)')
+        .get();
+    final colsArrets = await base
+        .customSelect('PRAGMA table_info(arrets)')
+        .get();
+
+    expect(colsQuarts.map((c) => c.read<String>('name')), [
+      'id',
+      'poste',
+      'debut_utc',
+      'fin_utc',
+    ]);
+    expect(colsArrets.map((c) => c.read<String>('name')), [
+      'id',
+      'quart_id',
+      'type',
+      'debut_utc',
+      'fin_utc',
+      'commentaire',
+    ]);
+  });
+
+  test('la base refuse un arrêt lié à un quart inexistant', () async {
+    final insertion = base
+        .into(base.arrets)
+        .insert(
+          ArretsCompanion.insert(
+            quartId: 999,
+            type: 'panne',
+            debutUtc: DateTime.utc(2026, 10, 6, 8, 0),
+            finUtc: DateTime.utc(2026, 10, 6, 8, 30),
+          ),
+        );
+
+    await expectLater(insertion, throwsA(isA<SqliteException>()));
+  });
 }
