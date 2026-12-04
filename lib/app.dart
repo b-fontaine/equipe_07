@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'core/di/injection.dart';
 import 'core/presentation/role_cubit.dart';
+import 'features/disponibilite/presentation/disponibilite_cubit.dart';
 import 'features/jets/presentation/jets_cubit.dart';
 import 'features/jets/presentation/jets_page.dart';
 
@@ -16,6 +17,7 @@ class App extends StatelessWidget {
       providers: [
         BlocProvider(create: (_) => sl<RoleCubit>()),
         BlocProvider(create: (_) => sl<JetsCubit>()..charger()),
+        BlocProvider(create: (_) => sl<DisponibiliteCubit>()..charger()),
       ],
       child: MaterialApp(
         title: 'Projet fil rouge',

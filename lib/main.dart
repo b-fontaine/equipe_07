@@ -3,8 +3,11 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app.dart';
 import 'core/di/injection.dart';
+import 'features/disponibilite/domain/usecases/initialiser_quarts_exemple.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
   configurerDependances();
+  await sl<InitialiserQuartsExemple>()();
   runApp(const App());
 }
