@@ -1,4 +1,4 @@
-# Projet de l'équipe n° X : le TRS de la ligne 4 (thème B)
+# Projet de l'équipe n° 7 : le TRS de la ligne 4 (thème B)
 
 ## Vision
 
@@ -49,11 +49,11 @@ Critères d'acceptation :
 
 | Rôle | Ce qu'il tient | Identifiant GitHub |
 |---|---|---|
-| Gardien produit et conformité | ce fichier, le glossaire d'équipe, les cas d'acceptation, la fiche de conformité | à compléter |
-| Gardien des données | modèle, migrations, seed, import CSV, fuseaux et UTC | à compléter |
-| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), test d'architecture sur les unités, GitHub Actions | à compléter |
-| Gardien conformité (équipe de 4 ou 5) | fiche, anonymisation des opérateurs, contact avec le RSSI | à compléter |
-| Gardien de la démonstration (équipe de 5) | README testé à froid, jeu de données du quart de nuit, scénario de démonstration | à compléter |
+| Gardien produit et conformité | ce fichier, le glossaire d'équipe, les cas d'acceptation, la fiche de conformité | @maxp45160-pixel |
+| Gardien des données | modèle, migrations, seed, import CSV, fuseaux et UTC | @R3xio |
+| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), test d'architecture sur les unités, GitHub Actions | @S-Omer99 |
+| Gardien conformité (équipe de 4 ou 5) | fiche, anonymisation des opérateurs, contact avec le RSSI | @maxp45160-pixel |
+| Gardien de la démonstration (équipe de 5) | README testé à froid, jeu de données du quart de nuit, scénario de démonstration | @S-Omer99 |
 
 ## Mesures de conformité obligatoires
 

@@ -1,19 +1,19 @@
-# Fiche de conformité : <nom du projet>
-Équipe n° <X> (identifiants GitHub : <@id1, @id2...>) · Thème : <A, B ou C> · Version : <n> · Date : <JJ/MM/AAAA>
+# Fiche de conformité : TRS de la ligne 4
+Équipe n° 7 (identifiants GitHub : @R3xio, @maxp45160-pixel, @S-Omer99) · Thème : B · Version : 1 · Date : 04/12/2026
 (Dépôt public : aucun nom civil, aucune adresse de courriel dans cette fiche.)
 
-1. Finalité (une phrase) :
-2. Données traitées (liste ; réelles ou fictives ; sensibles oui/non) :
-3. Personnes concernées (qui ? combien ?) :
-4. Base légale ou justification (art. 6 RGPD) / justification « données fictives » :
-5. Durée de conservation et date de suppression :
-6. Hébergement et sous-traitants (ex. : build web publié sur GitHub Pages, public, données fictives uniquement ; stockage local drift/SQLite non chiffré dans l'application ; dont le fournisseur de modèle d'IA ; pays) :
-7. Ce qui part dans les prompts (rien de personnel : confirmer) :
-8. Décision automatisée (art. 22) ? Humain dans la boucle (qui ?) :
-9. Rôle AI Act : fournisseur ou déployeur ? (justification) :
-   Classement AI Act, une case : [ ] hors champ  [ ] minimal  [ ] obligations de transparence (art. 50)  [ ] haut risque  [ ] interdit
-   Justification (commencer par : est-ce un système d'IA au sens de l'art. 3, point 1 ?) :
-10. Droits : comment une personne accède, corrige, efface ses données :
-11. Mesures (minimisation, pseudonymes, accès par rôle, journaux sans données personnelles, tests d'autorisation ; contrôles de l'import CSV via file_picker : taille max, rejet motivé, pas de donnée réelle) :
-12. Risques résiduels et limites d'usage (« n'utilisez pas cet outil pour... ») :
-13. Validation RSSI (rôle : enseignant simulant le RSSI, ou RSSI de l'établissement ; pas de nom) : date, décision (go / go sous conditions / no-go), conditions :
+1. Finalité (une phrase) : Calculer de manière uniforme le TRS (disponibilité, performance, qualité) et la répartition des pertes par poste et par quart pour la ligne 4 d'un fabricant fictif de sous-ensembles électroniques, le temps d'une campagne de mesure.
+2. Données traitées (liste ; réelles ou fictives ; sensibles oui/non) : Postes, quarts (horodatages UTC), ordres de fabrication (OF, temps de cycle idéal), déclarations de production (pièces produites et rebutées), arrêts (durée, cause, commentaire sans nom) et rôles fictifs (`responsable`, `operateur`). Données 100 % fictives ; aucune donnée sensible ni personnelle réelle.
+3. Personnes concernées (qui ? combien ?) : Aucune personne physique réelle (personnages et données entièrement fictifs ; aucun identifiant d'opérateur stocké dans les données métier).
+4. Base légale ou justification (art. 6 RGPD) / justification « données fictives » : Hors champ du RGPD car toutes les données sont purement fictives (aucune donnée à caractère personnel au sens de l'art. 4 du RGPD) et générées pour un usage pédagogique.
+5. Durée de conservation et date de suppression : Durée de la campagne de mesure (ex. un trimestre) et du projet pédagogique ; à l'issue, export CSV des TRS, archivage du dépôt et arrêt du service avec suppression des données locales.
+6. Hébergement et sous-traitants (ex. : build web publié sur GitHub Pages, public, données fictives uniquement ; stockage local drift/SQLite non chiffré dans l'application ; dont le fournisseur de modèle d'IA ; pays) : Dépôt public sur GitHub (`b-fontaine/equipe_07`) ; build web statique prévu sur GitHub Pages (public, données fictives uniquement) ; stockage local SQLite (`drift`) non chiffré dans le navigateur (IndexedDB/Wasm) ; moteur CanvasKit embarqué localement via `--no-web-resources-cdn` (sinon chargé depuis `www.gstatic.com`, Google) ; assistants IA utilisés uniquement pendant le développement sur poste (GitHub/Google/Anthropic selon l'outil utilisé par les développeurs).
+7. Ce qui part dans les prompts (rien de personnel : confirmer) : Confirmé : aucune donnée personnelle, aucun secret ni aucune donnée réelle ne part dans les prompts (uniquement du code, des spécifications et des données fictives ; accès à `.env` bloqué par les garde-fous).
+8. Décision automatisée (art. 22) ? Humain dans la boucle (qui ?) : Non. L'outil calcule des indicateurs agrégés par poste et par quart ; la responsable amélioration continue (personnage fictif) reste décisionnaire. Le TRS sert d'aide à la décision, jamais d'évaluation individuelle ni de sanction automatique.
+9. Rôle AI Act : fournisseur ou déployeur ? (justification) : Développeur d'un logiciel déterministe (et simple utilisateur d'assistants IA en phase de développement, hors produit livré).
+   Classement AI Act, une case : [x] hors champ  [ ] minimal  [ ] obligations de transparence (art. 50)  [ ] haut risque  [ ] interdit
+   Justification (commencer par : est-ce un système d'IA au sens de l'art. 3, point 1 ?) : Non, l'application n'est pas un système d'IA au sens de l'art. 3, point 1 de l'AI Act : elle exécute uniquement des règles de calcul déterministes (règles du clou niveau 1) sans apprentissage ni inférence.
+10. Droits : comment une personne accède, corrige, efface ses données : Sans objet pour des données fictives. Techniquement, le rôle `responsable` dispose des fonctions CRUD sur la base locale et tout utilisateur peut effacer le stockage local de son navigateur.
+11. Mesures (minimisation, pseudonymes, accès par rôle, journaux sans données personnelles, tests d'autorisation ; contrôles de l'import CSV via file_picker : taille max, rejet motivé, pas de donnée réelle) : Minimisation (aucun identifiant d'opérateur dans les données métier, agrégation par poste et par quart uniquement, journaux techniques sans nom) ; consigne anti-nom dans le formulaire des arrêts + audit croisé du jeu de démonstration ; séparation des droits par rôle avec garde `RequireRole` testée par un test de refus ; contrôles à l'import CSV via `file_picker` (taille maximale, rapport des lignes rejetées avec motif, données fictives uniquement) ; garde-fous agents (`.claude/settings.json`, `.agents/hooks.json`).
+12. Risques résiduels et limites d'usage (« n'utilisez pas cet outil pour... ») : N'utilisez pas cet outil avec des données réelles d'entreprise, des noms de personnes ou des secrets (dépôt et build web publics, stockage SQLite non chiffré, pas d'authentification réelle). N'utilisez pas cet outil comme un MES ni pour évaluer ou sanctionner des individus. Toute mise en usage réel demanderait une nouvelle fiche de conformité, une validation RSSI et l'information-consultation du CSE.
+13. Validation RSSI (rôle : enseignant simulant le RSSI, ou RSSI de l'établissement ; pas de nom) : date, décision (go / go sous conditions / no-go), conditions : à compléter lors de la validation RSSI.
