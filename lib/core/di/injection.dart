@@ -20,6 +20,9 @@ import '../../features/performance_qualite/domain/repositories/performance_quali
 import '../../features/performance_qualite/domain/usecases/consulter_performance_qualite.dart';
 import '../../features/performance_qualite/domain/usecases/initialiser_performance_exemple.dart';
 import '../../features/performance_qualite/presentation/performance_qualite_cubit.dart';
+import '../../features/production/data/seed_repository_drift.dart';
+import '../../features/production/domain/repositories/seed_repository.dart';
+import '../../features/production/domain/usecases/generer_jeu_demonstration.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -91,5 +94,11 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
       listerQuarts: sl(),
       consulterPerformanceQualite: sl(),
     ),
+  );
+
+  // Feature production (seed S4).
+  sl.registerLazySingleton<SeedRepository>(() => SeedRepositoryDrift(sl()));
+  sl.registerFactory<GenererJeuDemonstration>(
+    () => GenererJeuDemonstration(sl()),
   );
 }
