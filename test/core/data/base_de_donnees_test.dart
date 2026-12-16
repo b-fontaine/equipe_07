@@ -103,4 +103,76 @@ void main() {
 
     await expectLater(insertion, throwsA(isA<SqliteException>()));
   });
+
+  test('les tables ordres_fabrication et declarations_production ont les colonnes attendues', () async {
+    final colsOf = await base
+        .customSelect('PRAGMA table_info(ordres_fabrication)')
+        .get();
+    final colsDecl = await base
+        .customSelect('PRAGMA table_info(declarations_production)')
+        .get();
+
+    expect(colsOf.map((c) => c.read<String>('name')), [
+      'id',
+      'reference',
+      'temps_cycle_ideal_secondes',
+    ]);
+    expect(colsDecl.map((c) => c.read<String>('name')), [
+      'id',
+      'quart_id',
+      'ordre_fabrication_id',
+      'pieces_produites',
+      'pieces_rebutees',
+      'declaree_le_utc',
+    ]);
+  });
+
+  test(
+    'la base refuse un OF avec un temps de cycle idéal nul ou négatif',
+    () async {
+      final insertion = base
+          .into(base.ordresFabrication)
+          .insert(
+            OrdresFabricationCompanion.insert(
+              reference: 'OF-INVALIDE',
+              tempsCycleIdealSecondes: 0,
+            ),
+          );
+
+      await expectLater(insertion, throwsA(isA<SqliteException>()));
+    },
+  );
+
+  test('la base refuse des rebuts supérieurs aux pièces produites', () async {
+    final quartId = await base
+        .into(base.quarts)
+        .insert(
+          QuartsCompanion.insert(
+            poste: 'Poste 1',
+            debutUtc: DateTime.utc(2026, 10, 6, 4),
+            finUtc: DateTime.utc(2026, 10, 6, 12),
+          ),
+        );
+    final ofId = await base
+        .into(base.ordresFabrication)
+        .insert(
+          OrdresFabricationCompanion.insert(
+            reference: 'OF-2026-001',
+            tempsCycleIdealSecondes: 30,
+          ),
+        );
+    final insertion = base
+        .into(base.declarationsProduction)
+        .insert(
+          DeclarationsProductionCompanion.insert(
+            quartId: quartId,
+            ordreFabricationId: ofId,
+            piecesProduites: 10,
+            piecesRebutees: 11,
+            declareeLeUtc: DateTime.utc(2026, 10, 6, 12),
+          ),
+        );
+
+    await expectLater(insertion, throwsA(isA<SqliteException>()));
+  });
 }

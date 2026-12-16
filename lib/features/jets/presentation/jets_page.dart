@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/selecteur_de_role.dart';
 import '../../disponibilite/presentation/disponibilite_page.dart';
+import '../../performance_qualite/presentation/performance_qualite_page.dart';
 import '../domain/entities/jet.dart';
 import 'jets_cubit.dart';
 import 'jets_state.dart';
@@ -16,19 +17,8 @@ class JetsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Jets de dé'),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => const DisponibilitePage(),
-              ),
-            ),
-            child: const Text('Disponibilité'),
-          ),
-          const Padding(
-            padding: .symmetric(horizontal: 8),
-            child: SelecteurDeRole(),
-          ),
+        actions: const [
+          Padding(padding: .symmetric(horizontal: 8), child: SelecteurDeRole()),
         ],
       ),
       body: BlocConsumer<JetsCubit, JetsState>(
@@ -65,6 +55,29 @@ class _Contenu extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              FilledButton.tonal(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const DisponibilitePage(),
+                  ),
+                ),
+                child: const Text('Disponibilité'),
+              ),
+              FilledButton.tonal(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const PerformanceQualitePage(),
+                  ),
+                ),
+                child: const Text('Performance & Qualité'),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
           const Text('Degré de difficulté : ${JetsCubit.ddDemonstration}'),
           const SizedBox(height: 8),
           Wrap(
