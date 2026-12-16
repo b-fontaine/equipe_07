@@ -148,6 +148,39 @@ void main() {
     await expectLater(insertion, throwsA(isA<SqliteException>()));
   });
 
+  test('la base refuse des rebuts supérieurs aux pièces produites', () async {
+    final quartId = await base
+        .into(base.quarts)
+        .insert(
+          QuartsCompanion.insert(
+            poste: 'Poste 1',
+            debutUtc: DateTime.utc(2026, 10, 6, 4),
+            finUtc: DateTime.utc(2026, 10, 6, 12),
+          ),
+        );
+    final ofId = await base
+        .into(base.ordresFabrication)
+        .insert(
+          OrdresFabricationCompanion.insert(
+            reference: 'OF-2026-001',
+            tempsCycleIdealSecondes: 30,
+          ),
+        );
+    final insertion = base
+        .into(base.declarations)
+        .insert(
+          DeclarationsCompanion.insert(
+            quartId: quartId,
+            ordreFabricationId: ofId,
+            piecesProduites: 10,
+            piecesRebutees: 11,
+            declareeLeUtc: DateTime.utc(2026, 10, 6, 12),
+          ),
+        );
+
+    await expectLater(insertion, throwsA(isA<SqliteException>()));
+  });
+
   test(
     'la base refuse une déclaration liée à un quart ou OF inexistant',
     () async {

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../../performance_qualite/presentation/performance_qualite_page.dart';
 import '../domain/entities/quart.dart';
 import '../domain/entities/resultat_disponibilite.dart';
 import 'disponibilite_cubit.dart';
@@ -50,6 +51,15 @@ class _Contenu extends StatelessWidget {
       child: Column(
         crossAxisAlignment: .start,
         children: [
+          FilledButton.tonal(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const PerformanceQualitePage(),
+              ),
+            ),
+            child: const Text('Performance & Qualité'),
+          ),
+          const SizedBox(height: 12),
           Text('Quarts', style: Theme.of(context).textTheme.titleMedium),
           const SizedBox(height: 8),
           Wrap(

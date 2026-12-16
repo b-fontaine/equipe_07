@@ -1,8 +1,8 @@
-// Les deux rôles de démonstration. Chaque équipe les remplace par ceux de son thème.
+// Les deux rôles du thème TRS (remplacent les rôles de démonstration).
 
 enum Role {
-  meneur('Meneur'),
-  joueur('Joueur');
+  responsable('Responsable'),
+  operateur('Opérateur');
 
   const Role(this.libelle);
 

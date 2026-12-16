@@ -19,7 +19,7 @@ void main() {
   test('refuse au joueur de vider l’historique, sans rien effacer', () async {
     final vider = ViderHistorique(
       repository,
-      UtilisateurCourantSimule(role: Role.joueur),
+      UtilisateurCourantSimule(role: Role.operateur),
     );
 
     await expectLater(vider(), throwsA(isA<AccesRefuse>()));
@@ -29,7 +29,7 @@ void main() {
   test('permet au meneur de vider l’historique', () async {
     final vider = ViderHistorique(
       repository,
-      UtilisateurCourantSimule(role: Role.meneur),
+      UtilisateurCourantSimule(role: Role.responsable),
     );
 
     await vider();

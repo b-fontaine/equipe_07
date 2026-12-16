@@ -15,6 +15,11 @@ import '../../features/jets/domain/usecases/lancer_un_de.dart';
 import '../../features/jets/domain/usecases/lire_historique.dart';
 import '../../features/jets/domain/usecases/vider_historique.dart';
 import '../../features/jets/presentation/jets_cubit.dart';
+import '../../features/performance_qualite/data/performance_qualite_repository_drift.dart';
+import '../../features/performance_qualite/domain/repositories/performance_qualite_repository.dart';
+import '../../features/performance_qualite/domain/usecases/consulter_performance_qualite.dart';
+import '../../features/performance_qualite/domain/usecases/initialiser_performance_exemple.dart';
+import '../../features/performance_qualite/presentation/performance_qualite_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -69,5 +74,22 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   );
   sl.registerFactory<DisponibiliteCubit>(
     () => DisponibiliteCubit(listerQuarts: sl(), consulterDisponibilite: sl()),
+  );
+
+  // Feature performance_qualite : data, puis domain, puis presentation.
+  sl.registerLazySingleton<PerformanceQualiteRepository>(
+    () => PerformanceQualiteRepositoryDrift(sl()),
+  );
+  sl.registerFactory<ConsulterPerformanceQualite>(
+    () => ConsulterPerformanceQualite(sl(), sl(), sl()),
+  );
+  sl.registerFactory<InitialiserPerformanceExemple>(
+    () => InitialiserPerformanceExemple(sl(), sl()),
+  );
+  sl.registerFactory<PerformanceQualiteCubit>(
+    () => PerformanceQualiteCubit(
+      listerQuarts: sl(),
+      consulterPerformanceQualite: sl(),
+    ),
   );
 }

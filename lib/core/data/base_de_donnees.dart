@@ -22,7 +22,7 @@ class BaseDeDonnees extends _$BaseDeDonnees {
 
   /// À augmenter de 1 à chaque changement du schéma (voir docs/ARCHITECTURE.md, section 7).
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -36,6 +36,9 @@ class BaseDeDonnees extends _$BaseDeDonnees {
         await m.createTable(schema.postes);
         await m.createTable(schema.ordresFabrication);
         await m.createTable(schema.declarations);
+      },
+      from3To4: (m, schema) async {
+        await m.alterTable(TableMigration(schema.declarations));
       },
     ),
     beforeOpen: (details) async {

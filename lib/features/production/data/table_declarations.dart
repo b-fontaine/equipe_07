@@ -24,9 +24,11 @@ class Declarations extends Table {
   IntColumn get piecesProduites =>
       integer().check(piecesProduites.isBiggerOrEqualValue(0))();
 
-  /// Nombre de pièces rebutées (>= 0), colonne `pieces_rebutees`.
-  IntColumn get piecesRebutees =>
-      integer().check(piecesRebutees.isBiggerOrEqualValue(0))();
+  /// Nombre de pièces rebutées (entre 0 et le total produit).
+  IntColumn get piecesRebutees => integer().check(
+    piecesRebutees.isBiggerOrEqualValue(0) &
+        piecesRebutees.isSmallerOrEqual(piecesProduites),
+  )();
 
   /// Horodatage de la déclaration en UTC, colonne `declaree_le_utc`.
   DateTimeColumn get declareeLeUtc => dateTime()();

@@ -5,24 +5,24 @@ import 'package:projet_fil_rouge/core/domain/roles/role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/utilisateur_courant.dart';
 
 void main() {
-  const reserveAuMeneur = RequireRole({Role.meneur});
+  const reserveAuResponsable = RequireRole({Role.responsable});
 
-  test('refuse l’accès à un joueur', () {
-    final joueur = UtilisateurCourantSimule(role: Role.joueur);
+  test('refuse l’accès à un opérateur', () {
+    final operateur = UtilisateurCourantSimule(role: Role.operateur);
 
-    expect(reserveAuMeneur.autorise(joueur), isFalse);
+    expect(reserveAuResponsable.autorise(operateur), isFalse);
     expect(
-      () => reserveAuMeneur.verifier(joueur),
+      () => reserveAuResponsable.verifier(operateur),
       throwsA(
-        isA<AccesRefuse>().having((e) => e.role, 'rôle refusé', Role.joueur),
+        isA<AccesRefuse>().having((e) => e.role, 'rôle refusé', Role.operateur),
       ),
     );
   });
 
-  test('autorise l’accès au meneur', () {
-    final meneur = UtilisateurCourantSimule(role: Role.meneur);
+  test('autorise l’accès au responsable', () {
+    final responsable = UtilisateurCourantSimule(role: Role.responsable);
 
-    expect(reserveAuMeneur.autorise(meneur), isTrue);
-    expect(() => reserveAuMeneur.verifier(meneur), returnsNormally);
+    expect(reserveAuResponsable.autorise(responsable), isTrue);
+    expect(() => reserveAuResponsable.verifier(responsable), returnsNormally);
   });
 }
