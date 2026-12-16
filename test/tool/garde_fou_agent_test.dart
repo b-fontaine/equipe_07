@@ -192,6 +192,21 @@ void main() {
       expect(decider(ecriture(cible))['decision'], 'deny');
       expect(decider(remplacement(cible))['decision'], 'deny');
       expect(decider(remplacements(cible))['decision'], 'deny');
+      expect(decider(appel('write_file', {'Path': cible}))['decision'], 'deny');
+      expect(decider(appel('edit_file', {'Path': cible}))['decision'], 'deny');
+    });
+
+    test('refuse read_file sur .env mais laisse lire .env.example', () {
+      expect(
+        decider(appel('read_file', {'Path': '$_racine/.env'}))['decision'],
+        'deny',
+      );
+      expect(
+        decider(
+          appel('read_file', {'Path': '$_racine/.env.example'}),
+        )['decision'],
+        'allow',
+      );
     });
 
     test('refuse un chemin Windows ou détourné', () {
