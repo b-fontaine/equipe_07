@@ -1,0 +1,8 @@
+# Propriétaires du code (séance 4).
+#
+# Chaque ligne associe un dossier aux personnes dont la relecture est demandée
+# quand une PR le modifie. Un propriétaire s'écrit avec son identifiant GitHub
+# précédé de @, et doit avoir le droit d'écriture sur le dépôt.
+#
+# Les cas d'acceptation appartiennent au gardien produit et à un second membre.
+/test/acceptance/ @maxp45160-pixel @S-Omer99
