@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../../disponibilite/presentation/disponibilite_page.dart';
 import '../domain/entities/jet.dart';
 import 'jets_cubit.dart';
 import 'jets_state.dart';
@@ -15,8 +16,19 @@ class JetsPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Jets de dé'),
-        actions: const [
-          Padding(padding: .symmetric(horizontal: 8), child: SelecteurDeRole()),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const DisponibilitePage(),
+              ),
+            ),
+            child: const Text('Disponibilité'),
+          ),
+          const Padding(
+            padding: .symmetric(horizontal: 8),
+            child: SelecteurDeRole(),
+          ),
         ],
       ),
       body: BlocConsumer<JetsCubit, JetsState>(
