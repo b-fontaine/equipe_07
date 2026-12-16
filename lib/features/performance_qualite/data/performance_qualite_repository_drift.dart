@@ -48,22 +48,20 @@ class PerformanceQualiteRepositoryDrift
     int quartId,
   ) async {
     final requete =
-        _base.select(_base.declarationsProduction).join([
+        _base.select(_base.declarations).join([
             innerJoin(
               _base.ordresFabrication,
               _base.ordresFabrication.id.equalsExp(
-                _base.declarationsProduction.ordreFabricationId,
+                _base.declarations.ordreFabricationId,
               ),
             ),
           ])
-          ..where(_base.declarationsProduction.quartId.equals(quartId))
-          ..orderBy([
-            OrderingTerm.asc(_base.declarationsProduction.declareeLeUtc),
-          ]);
+          ..where(_base.declarations.quartId.equals(quartId))
+          ..orderBy([OrderingTerm.asc(_base.declarations.declareeLeUtc)]);
 
     final lignes = await requete.get();
     return lignes.map((ligne) {
-      final d = ligne.readTable(_base.declarationsProduction);
+      final d = ligne.readTable(_base.declarations);
       final of = ligne.readTable(_base.ordresFabrication);
       return DeclarationProduction(
         id: d.id,
@@ -87,9 +85,9 @@ class PerformanceQualiteRepositoryDrift
     required DateTime declareeLeUtc,
   }) {
     return _base
-        .into(_base.declarationsProduction)
+        .into(_base.declarations)
         .insert(
-          DeclarationsProductionCompanion.insert(
+          DeclarationsCompanion.insert(
             quartId: quartId,
             ordreFabricationId: ordreFabricationId,
             piecesProduites: piecesProduites,

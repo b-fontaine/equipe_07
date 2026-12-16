@@ -2,7 +2,7 @@
 // ignore_for_file: recursive_getters
 import 'package:drift/drift.dart';
 
-/// Une ligne de la table `ordres_fabrication` (distincte de l'entité `OrdreFabrication`).
+/// Une ligne de la table `ordres_fabrication`.
 @DataClassName('OrdreFabricationLigne')
 class OrdresFabrication extends Table {
   @override
@@ -10,11 +10,10 @@ class OrdresFabrication extends Table {
 
   IntColumn get id => integer().autoIncrement()();
 
-  /// Référence unique de l'OF (non vide), colonne `reference`.
-  TextColumn get reference =>
-      text().unique().check(reference.length.isBiggerThanValue(0))();
+  /// Référence unique de l'OF (ex. 'OF-2026-001'), colonne `reference`.
+  TextColumn get reference => text().withLength(min: 1).unique()();
 
-  /// Temps de cycle idéal en secondes par pièce (> 0), colonne `temps_cycle_ideal_secondes`.
+  /// Temps de cycle idéal en secondes (> 0), colonne `temps_cycle_ideal_secondes`.
   RealColumn get tempsCycleIdealSecondes =>
       real().check(tempsCycleIdealSecondes.isBiggerThanValue(0))();
 }
