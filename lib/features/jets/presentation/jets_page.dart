@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
 import '../../disponibilite/presentation/disponibilite_page.dart';
 import '../../performance_qualite/presentation/performance_qualite_page.dart';
+import '../../trs/presentation/trs_page.dart';
 import '../domain/entities/jet.dart';
 import 'jets_cubit.dart';
 import 'jets_state.dart';
@@ -74,6 +75,12 @@ class _Contenu extends StatelessWidget {
                   ),
                 ),
                 child: const Text('Performance & Qualité'),
+              ),
+              FilledButton.tonal(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const TrsPage()),
+                ),
+                child: const Text('TRS'),
               ),
             ],
           ),

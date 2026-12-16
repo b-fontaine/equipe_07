@@ -20,6 +20,8 @@ import '../../features/performance_qualite/domain/repositories/performance_quali
 import '../../features/performance_qualite/domain/usecases/consulter_performance_qualite.dart';
 import '../../features/performance_qualite/domain/usecases/initialiser_performance_exemple.dart';
 import '../../features/performance_qualite/presentation/performance_qualite_cubit.dart';
+import '../../features/trs/domain/usecases/consulter_trs.dart';
+import '../../features/trs/presentation/trs_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -91,5 +93,11 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
       listerQuarts: sl(),
       consulterPerformanceQualite: sl(),
     ),
+  );
+
+  // Feature trs : domain, puis presentation.
+  sl.registerFactory<ConsulterTrs>(() => ConsulterTrs(sl(), sl()));
+  sl.registerFactory<TrsCubit>(
+    () => TrsCubit(listerQuarts: sl(), consulterTrs: sl()),
   );
 }
