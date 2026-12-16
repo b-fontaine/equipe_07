@@ -75,11 +75,14 @@ Iterable<String> get outilsControles => _argumentExamine.keys;
 const _argumentExamine = {
   'run_command': 'CommandLine',
   'view_file': 'AbsolutePath',
+  'read_file': 'Path',
   'grep_search': 'SearchPath',
   'read_url_content': 'Url',
   'write_to_file': 'TargetFile',
+  'write_file': 'Path',
   'replace_file_content': 'TargetFile',
   'multi_replace_file_content': 'TargetFile',
+  'edit_file': 'Path',
 };
 
 String? _motifDeRefus(String outil, Map arguments, List<String> racines) {
@@ -91,6 +94,8 @@ String? _motifDeRefus(String outil, Map arguments, List<String> racines) {
       return _motifCommande(texte('CommandLine'));
     case 'view_file':
       return _estFichierEnv(texte('AbsolutePath')) ? _motifEnv : null;
+    case 'read_file':
+      return _estFichierEnv(texte('Path')) ? _motifEnv : null;
     case 'grep_search':
       final filtres = arguments['Includes'];
       final motifs = filtres is List
@@ -108,13 +113,19 @@ String? _motifDeRefus(String outil, Map arguments, List<String> racines) {
     case 'write_to_file':
     case 'replace_file_content':
     case 'multi_replace_file_content':
-      final cible = texte('TargetFile');
-      if (_dansAcceptance(cible, racines)) return _motifAcceptance;
-      if (_estFichierEnv(cible)) return _motifEnv;
-      return null;
+      return _verifierEcriture(texte('TargetFile'), racines);
+    case 'write_file':
+    case 'edit_file':
+      return _verifierEcriture(texte('Path'), racines);
     default:
       return null;
   }
+}
+
+String? _verifierEcriture(String cible, List<String> racines) {
+  if (_dansAcceptance(cible, racines)) return _motifAcceptance;
+  if (_estFichierEnv(cible)) return _motifEnv;
+  return null;
 }
 
 const _motifEnv =
