@@ -8,6 +8,7 @@ import 'features/disponibilite/presentation/disponibilite_cubit.dart';
 import 'features/jets/presentation/jets_cubit.dart';
 import 'features/jets/presentation/jets_page.dart';
 import 'features/performance_qualite/presentation/performance_qualite_cubit.dart';
+import 'features/trs/presentation/trs_cubit.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -20,6 +21,7 @@ class App extends StatelessWidget {
         BlocProvider(create: (_) => sl<JetsCubit>()..charger()),
         BlocProvider(create: (_) => sl<DisponibiliteCubit>()..charger()),
         BlocProvider(create: (_) => sl<PerformanceQualiteCubit>()..charger()),
+        BlocProvider(create: (_) => sl<TrsCubit>()..charger()),
       ],
       child: MaterialApp(
         title: 'Projet fil rouge',
