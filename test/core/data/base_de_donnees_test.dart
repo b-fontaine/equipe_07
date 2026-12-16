@@ -103,4 +103,67 @@ void main() {
 
     await expectLater(insertion, throwsA(isA<SqliteException>()));
   });
+
+  test('les tables postes, ordres_fabrication et declarations ont les colonnes attendues', () async {
+    final colsPostes = await base
+        .customSelect('PRAGMA table_info(postes)')
+        .get();
+    final colsOf = await base
+        .customSelect('PRAGMA table_info(ordres_fabrication)')
+        .get();
+    final colsDecl = await base
+        .customSelect('PRAGMA table_info(declarations)')
+        .get();
+
+    expect(colsPostes.map((c) => c.read<String>('name')), [
+      'id',
+      'code',
+      'libelle',
+    ]);
+    expect(colsOf.map((c) => c.read<String>('name')), [
+      'id',
+      'reference',
+      'temps_cycle_ideal_secondes',
+    ]);
+    expect(colsDecl.map((c) => c.read<String>('name')), [
+      'id',
+      'quart_id',
+      'ordre_fabrication_id',
+      'pieces_produites',
+      'pieces_rebutees',
+      'declaree_le_utc',
+    ]);
+  });
+
+  test('la base refuse un OF avec temps de cycle idéal <= 0', () async {
+    final insertion = base
+        .into(base.ordresFabrication)
+        .insert(
+          OrdresFabricationCompanion.insert(
+            reference: 'OF-2026-001',
+            tempsCycleIdealSecondes: 0,
+          ),
+        );
+
+    await expectLater(insertion, throwsA(isA<SqliteException>()));
+  });
+
+  test(
+    'la base refuse une déclaration liée à un quart ou OF inexistant',
+    () async {
+      final insertion = base
+          .into(base.declarations)
+          .insert(
+            DeclarationsCompanion.insert(
+              quartId: 999,
+              ordreFabricationId: 999,
+              piecesProduites: 10,
+              piecesRebutees: 1,
+              declareeLeUtc: DateTime.utc(2026, 10, 6, 10, 0),
+            ),
+          );
+
+      await expectLater(insertion, throwsA(isA<SqliteException>()));
+    },
+  );
 }
